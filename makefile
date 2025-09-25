@@ -1,9 +1,13 @@
+.PHONY: compile elaborate simulate clean all all-noclean
+
 compile:
-	ghdl -a fsm.vhd fsm_testbench.vhd
+	ghdl -a --std=08 fsm.vhd fsm_testbench.vhd
+
 elaborate:
-	ghdl -e fsm fsm_testbench
+	ghdl -e --std=08 fsm_testbench
+
 simulate:
-	ghdl -r fsm_testbench --vcd=fsm.vcd --stop-time=250ns
+	ghdl -r --std=08 fsm_testbench --wave=sim.ghw --stop-time=250ns
 
 clean:
 	rm -f *.o *.cf fsm
@@ -11,3 +15,6 @@ clean:
 all: compile elaborate simulate clean
 
 all-noclean: compile elaborate simulate
+
+view: fsm_testbench.vcd
+	gtkwave sim.ghw
